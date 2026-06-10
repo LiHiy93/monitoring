@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Пульт — мониторинг серверов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Статусная полоса: пульс системы и здоровье сервисов -->
+  <header class="statusbar">
+    <div class="brand">
+      <span class="pulse" id="pulse"></span>
+      <h1>Пульт</h1>
+      <span class="brand-sub">мониторинг серверов</span>
+    </div>
+    <div class="services" id="services">
+      <span class="svc" data-svc="gateway">gateway<i></i></span>
+      <span class="svc" data-svc="metrics">metrics<i></i></span>
+      <span class="svc" data-svc="alerts">alerts<i></i></span>
+      <span class="svc" data-svc="anomaly">anomaly·ml<i></i></span>
+    </div>
+    <div class="host-picker">
+      <label for="hostSelect">хост</label>
+      <select id="hostSelect"></select>
+    </div>
+  </header>
+
+  <main>
+    <!-- Текущие значения -->
+    <section class="kpi-row">
+      <article class="kpi" data-metric="cpu">
+        <span class="kpi-label">CPU</span>
+        <span class="kpi-value" id="kpiCpu">—</span>
+        <div class="kpi-bar"><i id="barCpu"></i></div>
+      </article>
+      <article class="kpi" data-metric="ram">
+        <span class="kpi-label">RAM</span>
+        <span class="kpi-value" id="kpiRam">—</span>
+        <div class="kpi-bar"><i id="barRam"></i></div>
+      </article>
+      <article class="kpi" data-metric="disk">
+        <span class="kpi-label">Диск</span>
+        <span class="kpi-value" id="kpiDisk">—</span>
+        <div class="kpi-bar"><i id="barDisk"></i></div>
+      </article>
+      <article class="kpi" data-metric="net">
+        <span class="kpi-label">Сеть ↓/↑</span>
+        <span class="kpi-value" id="kpiNet">—</span>
+        <div class="kpi-bar kpi-bar-net"><i id="barNet"></i></div>
+      </article>
+    </section>
+
+    <!-- Графики реального времени -->
+    <section class="charts">
+      <article class="panel">
+        <h2>Загрузка CPU, %</h2>
+        <div class="chart-wrap"><canvas id="chartCpu"></canvas></div>
+      </article>
+      <article class="panel">
+        <h2>Память, %</h2>
+        <div class="chart-wrap"><canvas id="chartRam"></canvas></div>
+      </article>
+      <article class="panel">
+        <h2>Диск, %</h2>
+        <div class="chart-wrap"><canvas id="chartDisk"></canvas></div>
+      </article>
+      <article class="panel">
+        <h2>Сеть, кбит/с</h2>
+        <div class="chart-wrap"><canvas id="chartNet"></canvas></div>
+      </article>
+    </section>
+
+    <!-- Алерты -->
+    <section class="alerts">
+      <article class="panel">
+        <h2>Пороговые алерты</h2>
+        <ul class="alert-list" id="thresholdAlerts">
+          <li class="empty">Пока тихо — пороги не превышались.</li>
+        </ul>
+      </article>
+      <article class="panel panel-ml">
+        <h2>ML-аномалии <span class="tag-ml">LSTM</span></h2>
+        <ul class="alert-list" id="mlAlerts">
+          <li class="empty">Модель не видит аномалий. Накопление данных: нужно ~12 точек (1 минута).</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span id="lastUpdate">ожидание первых данных…</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
